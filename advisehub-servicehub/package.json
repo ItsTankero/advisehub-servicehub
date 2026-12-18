@@ -1,0 +1,26 @@
+{
+  "name": "advisehub-servicehub",
+  "version": "1.0.0",
+  "description": "AdviseHub: University Academic Advising and Support Request ServiceHub (CSE5531/CSE362c)",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node --watch server/server.js",
+    "test": "node --test tests/api.test.js"
+  },
+  "keywords": [
+    "servicehub",
+    "academic-advising",
+    "express",
+    "sqlite",
+    "cse5531",
+    "cse362c",
+    "msa-university"
+  ],
+  "author": "Baraa Hesham (241715) & Abdelrahman Atef (240062)",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2",
+    "sqlite3": "^5.1.7"
+  }
+}

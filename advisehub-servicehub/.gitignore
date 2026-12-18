@@ -1,0 +1,6 @@
+node_modules/
+data/advisehub.db
+data/advisehub-test.db
+.env
+.DS_Store
+npm-debug.log*

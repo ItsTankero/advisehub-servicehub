@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AdviseHub | University Academic Advising &amp; Support ServiceHub</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <span class="badge-course">CSE5531 / CSE362c ServiceHub</span>
+        <h1>AdviseHub: Academic Advising &amp; Support Hub</h1>
+        <p class="subtitle">MSA University — Faculty of Computer Science &amp; Engineering</p>
+      </div>
+      <div class="header-meta">
+        <p><strong>Team:</strong> Baraa Hesham (241715) &amp; Abdelrahman Atef (240062)</p>
+        <p><strong>Advisor Token (Demo):</strong> <code>MSA-ADV-2026</code></p>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-layout">
+    <!-- Live Status Banner for Accessibility & Feedback -->
+    <div id="status-banner" class="status-banner hidden" role="status" aria-live="polite"></div>
+
+    <!-- Summary KPI Bar -->
+    <section class="stats-grid" aria-label="Advising Queue Summary">
+      <article class="stat-card">
+        <span class="stat-label">Total Requests</span>
+        <strong id="stat-total" class="stat-value">0</strong>
+      </article>
+      <article class="stat-card stat-open">
+        <span class="stat-label">Open (Awaiting Triage)</span>
+        <strong id="stat-open" class="stat-value">0</strong>
+      </article>
+      <article class="stat-card stat-review">
+        <span class="stat-label">In Review</span>
+        <strong id="stat-review" class="stat-value">0</strong>
+      </article>
+      <article class="stat-card stat-resolved">
+        <span class="stat-label">Resolved</span>
+        <strong id="stat-resolved" class="stat-value">0</strong>
+      </article>
+    </section>
+
+    <div class="workspace-grid">
+      <!-- LEFT COLUMN: J1 Browse, Search, Filter & Inspect -->
+      <section class="panel" aria-labelledby="j1-heading">
+        <div class="panel-header">
+          <div>
+            <span class="journey-tag">Journey J1</span>
+            <h2 id="j1-heading">Browse &amp; Filter Advising Requests</h2>
+          </div>
+          <button type="button" id="btn-refresh" class="btn btn-secondary">Refresh List</button>
+        </div>
+
+        <form id="filter-form" class="filter-bar" aria-label="Filter advising requests">
+          <div class="form-group">
+            <label for="filter-search">Search Keyword / Student ID / Course</label>
+            <input
+              type="search"
+              id="filter-search"
+              name="search"
+              placeholder="e.g., 241715, CSE5531, overload..."
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="filter-category">Category</label>
+            <select id="filter-category" name="category">
+              <option value="">All Categories</option>
+              <option value="Course Overload">Course Overload</option>
+              <option value="Prerequisite Waiver">Prerequisite Waiver</option>
+              <option value="Schedule Conflict">Schedule Conflict</option>
+              <option value="Graduation Audit">Graduation Audit</option>
+              <option value="Academic Probation">Academic Probation</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="filter-urgency">Urgency</label>
+            <select id="filter-urgency" name="urgency">
+              <option value="">All Urgencies</option>
+              <option value="Critical">Critical</option>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="filter-status">Status</label>
+            <select id="filter-status" name="status">
+              <option value="">All Statuses</option>
+              <option value="Open">Open</option>
+              <option value="In Review">In Review</option>
+              <option value="Resolved">Resolved</option>
+            </select>
+          </div>
+
+          <div class="filter-actions">
+            <button type="submit" class="btn btn-primary">Apply Filters</button>
+            <button type="button" id="btn-clear-filters" class="btn btn-outline">Reset</button>
+          </div>
+        </form>
+
+        <div id="requests-count-label" class="results-meta" aria-live="polite">
+          Showing 0 requests
+        </div>
+
+        <div id="requests-list" class="requests-list" role="list">
+          <!-- Dynamically populated by ui.js -->
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: J2 Submit Form & J3 Advisor Review Console -->
+      <aside class="side-column">
+        <!-- J3 Advisor Review & Resolution Panel -->
+        <section class="panel advisor-panel" aria-labelledby="j3-heading">
+          <div class="panel-header">
+            <div>
+              <span class="journey-tag tag-j3">Journey J3</span>
+              <h2 id="j3-heading">Advisor Review &amp; Triage Console</h2>
+            </div>
+          </div>
+
+          <div id="inspector-empty" class="empty-state">
+            <p>Select any request card from the list on the left to inspect its full details or perform an authorized J3 Advisor update.</p>
+          </div>
+
+          <form id="j3-update-form" class="stack-form hidden" novalidate>
+            <div class="selected-record-banner">
+              <strong id="inspect-title">Request #—</strong>
+              <span id="inspect-student-meta"></span>
+              <p id="inspect-description" class="inspect-desc"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="j3-advisor-token">Advisor Authorization Token <span class="req">*</span></label>
+              <input
+                type="password"
+                id="j3-advisor-token"
+                name="advisorToken"
+                value="MSA-ADV-2026"
+                required
+                aria-describedby="token-help"
+              />
+              <small id="token-help" class="help-text">Default token pre-filled for grading demo: <code>MSA-ADV-2026</code></small>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="j3-status">New Status <span class="req">*</span></label>
+                <select id="j3-status" name="status" required>
+                  <option value="Open">Open</option>
+                  <option value="In Review">In Review</option>
+                  <option value="Resolved">Resolved</option>
+                </select>
+                <span class="field-error" id="err-j3-status"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="j3-urgency">Triage Urgency <span class="req">*</span></label>
+                <select id="j3-urgency" name="urgency" required>
+                  <option value="Low">Low</option>
+                  <option value="Medium">Medium</option>
+                  <option value="High">High</option>
+                  <option value="Critical">Critical</option>
+                </select>
+                <span class="field-error" id="err-j3-urgency"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="j3-advisor-name">Assigned Advisor Name <span class="req">*</span></label>
+              <input
+                type="text"
+                id="j3-advisor-name"
+                name="advisorName"
+                placeholder="e.g., Dr. Ahmed Ayoub"
+              />
+              <span class="field-error" id="err-j3-advisorName"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="j3-advisor-note">Advisor Decision / Resolution Note</label>
+              <textarea
+                id="j3-advisor-note"
+                name="advisorNote"
+                rows="3"
+                placeholder="Required (min 10 chars) before setting status to Resolved..."
+              ></textarea>
+              <span class="field-error" id="err-j3-advisorNote"></span>
+            </div>
+
+            <div class="button-row">
+              <button type="submit" class="btn btn-primary">Save Advisor Update (PATCH)</button>
+              <button type="button" id="btn-delete-request" class="btn btn-danger">Delete Record</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- J2 Create / Submit New Request Panel -->
+        <section class="panel" aria-labelledby="j2-heading">
+          <div class="panel-header">
+            <div>
+              <span class="journey-tag tag-j2">Journey J2</span>
+              <h2 id="j2-heading">Submit New Advising Request</h2>
+            </div>
+          </div>
+
+          <form id="j2-create-form" class="stack-form" novalidate>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="j2-student-id">MSA Student ID (6 digits) <span class="req">*</span></label>
+                <input
+                  type="text"
+                  id="j2-student-id"
+                  name="studentId"
+                  placeholder="e.g., 241715"
+                  maxlength="6"
+                  required
+                />
+                <span class="field-error" id="err-j2-studentId"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="j2-course-code">Course Code <span class="req">*</span></label>
+                <input
+                  type="text"
+                  id="j2-course-code"
+                  name="courseCode"
+                  placeholder="e.g., CSE5531"
+                  required
+                />
+                <span class="field-error" id="err-j2-courseCode"></span>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="j2-student-name">Student Full Name <span class="req">*</span></label>
+                <input
+                  type="text"
+                  id="j2-student-name"
+                  name="studentName"
+                  placeholder="e.g., Baraa Hesham"
+                  required
+                />
+                <span class="field-error" id="err-j2-studentName"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="j2-student-email">MSA Email (@msa.edu.eg) <span class="req">*</span></label>
+                <input
+                  type="email"
+                  id="j2-student-email"
+                  name="studentEmail"
+                  placeholder="name@msa.edu.eg"
+                  required
+                />
+                <span class="field-error" id="err-j2-studentEmail"></span>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="j2-category">Request Category <span class="req">*</span></label>
+                <select id="j2-category" name="category" required>
+                  <option value="">Select category...</option>
+                  <option value="Course Overload">Course Overload</option>
+                  <option value="Prerequisite Waiver">Prerequisite Waiver</option>
+                  <option value="Schedule Conflict">Schedule Conflict</option>
+                  <option value="Graduation Audit">Graduation Audit</option>
+                  <option value="Academic Probation">Academic Probation</option>
+                </select>
+                <span class="field-error" id="err-j2-category"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="j2-urgency">Urgency Level <span class="req">*</span></label>
+                <select id="j2-urgency" name="urgency" required>
+                  <option value="Low">Low</option>
+                  <option value="Medium" selected>Medium</option>
+                  <option value="High">High</option>
+                  <option value="Critical">Critical</option>
+                </select>
+                <span class="field-error" id="err-j2-urgency"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="j2-description">Detailed Explanation (min 15 chars) <span class="req">*</span></label>
+              <textarea
+                id="j2-description"
+                name="description"
+                rows="3"
+                placeholder="Describe the registration conflict, prerequisite waiver reason, or advising request..."
+                required
+              ></textarea>
+              <span class="field-error" id="err-j2-description"></span>
+            </div>
+
+            <button type="submit" class="btn btn-success btn-block">Submit Advising Request (POST)</button>
+          </form>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>AdviseHub ServiceHub — CSE5531 / CSE362c Web Design Concepts (Fall 2026) — MSA University</p>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>
