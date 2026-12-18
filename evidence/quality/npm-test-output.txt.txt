@@ -1,0 +1,15 @@
+✔ J1 Positive Test: GET /api/requests returns seeded records and supports filtering (239.8728ms)
+✔ J2 Positive Test: POST /api/requests validates and persists a new advising request (42.9887ms)
+✔ J2 Negative Test: POST /api/requests rejects invalid student ID and non-MSA email with 400 (1.02ms)
+✖ Business Rule Test 1 (M3/M4): Duplicate active request in same category returns 409 Conflict (1.3838ms)
+✔ Security Test (M4): PATCH /api/requests/:id without valid X-Advisor-Token returns 403 Forbidden (1.2597ms)
+✔ Business Rule Test 2 (M4): Resolving a request without an advisorNote returns 422 Unprocessable Entity (1.2007ms)
+✔ J3 Positive Test: Authorized advisor resolves request #1 with valid resolution note (40.3472ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 6
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 425.2271

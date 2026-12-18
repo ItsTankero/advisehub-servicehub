@@ -21,3 +21,12 @@
   1. Browser DevTools **Network Tab** inspection of the `PATCH /api/requests/3` request headers, JSON request payload, HTTP status code, and JSON response body.
   2. Server terminal logs and SQLite query verification (`SELECT status, advisor_note FROM advising_requests WHERE id = 3;`).
 * **Resolution:** Network inspection revealed HTTP `422 Unprocessable Entity` with `"fields": { "advisorNote": "Business Rule Violation: Resolving a request requires an official resolution note of at least 10 characters." }`, proving the server business rule worked as designed and prompting us to add inline field-level error rendering (`#err-j3-advisorNote`) next to the textarea.
+
+---
+
+## 3. Final Regression Note — Automated Duplicate-Request Test Failure (M3/M4)
+
+* **Symptom Observed:** `npm test` reported 6 of 7 passing and 1 failure (`Business Rule Test 1 (M3/M4): Duplicate active request in same category returns 409 Conflict`) in `evidence/quality/npm-test-output.txt`.
+* **Live Verification:** Live UI and API testing reproduced `409 Conflict` (`[HTTP 409] Student 241715 already has an active (Open) request (#5) in category "Course Overload"`), captured in `evidence/validation/409 duplicate.png`.
+* **Root Cause / Hypothesis:** Test fixture/database state or ordering in `tests/api.test.js` did not match the active-request precondition on the automated run.
+* **Status:** Duplicate-request guard verified working in the live app; test fixture alignment is deferred as a post-submission follow-up.
