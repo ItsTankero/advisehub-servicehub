@@ -72,3 +72,4 @@ advisehub-servicehub/
 └── evidence/
     └── diagnosis_cases.md   # M2 Defect Fix & M4 Insufficient-Evidence Diagnosis documentation
 ```
+Reviewed by Abdelrahman Atef (240062) — evidence and submission package verified.
